@@ -1,6 +1,6 @@
 {
   "name": "rewindb",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Ctrl+Z for your dev database. See what every API request changed in SQLite, and rewind to any request with one click.",
   "type": "module",
   "bin": {
@@ -39,5 +39,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/DameDeveloper/rewindb.git"
+  },
+  "homepage": "https://damedeveloper.github.io/rewindb/",
+  "bugs": {
+    "url": "https://github.com/DameDeveloper/rewindb/issues"
   }
 }

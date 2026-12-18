@@ -1,0 +1,60 @@
+name: Bug report
+description: Something rewindb recorded, showed or rewound wrong.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The requests you sent and in what order, if you can share them.
+      placeholder: |
+        1. npx rewindb --db database/database.sqlite --to 8000
+        2. POST /orders
+        3. Rewind to #1
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: rewindb output
+      description: The lines rewindb printed in the terminal, and any error.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: rewindb version
+      placeholder: npx rewindb --version
+    validations:
+      required: true
+  - type: input
+    id: node
+    attributes:
+      label: Node version
+      placeholder: node --version
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS
+      placeholder: macOS 15, Windows 11, Ubuntu 24.04
+    validations:
+      required: true
+  - type: input
+    id: framework
+    attributes:
+      label: Framework and ORM
+      placeholder: Laravel 11 (Eloquent), Rails 8, Django 5, Prisma
+  - type: input
+    id: size
+    attributes:
+      label: Database size
+      description: Roughly how many tables and rows, and the file size.
+      placeholder: 30 tables, 50k rows, 40 MB

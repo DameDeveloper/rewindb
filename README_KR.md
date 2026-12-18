@@ -28,6 +28,8 @@ npx rewindb --demo
 
 rewindb는 개발 서버 앞에 붙어서 요청마다 어떤 행이 바뀌었는지 기록합니다. 문제가 생기면 마지막으로 괜찮았던 요청을 골라 되감으면 됩니다. 데이터가 돌아오고, 문제의 요청은 몇 번이든 다시 보내볼 수 있습니다.
 
+![rewindb 타임라인: cleanup 요청을 골라 지워진 행을 보고 #3으로 되감기](./timeline.gif)
+
 | | rewindb | `cp dev.sqlite backup` | 시드 재실행 / migrate:fresh | DB 브랜칭 (Dolt, Neon) |
 |---|---|---|---|---|
 | 요청 단위로 자동 기록 | ✅ | ❌ 수동 | ❌ | ❌ 브랜치 단위 |

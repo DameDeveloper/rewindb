@@ -28,6 +28,8 @@ You hit an endpoint while debugging, and it trashes your local data. Now you re-
 
 rewindb sits in front of your dev server and records which rows each request changed. When something goes wrong, you pick the last good request and rewind. Your data is back, and you can replay the broken request as many times as you like.
 
+![The rewindb timeline: pick the cleanup request, see the rows it deleted, rewind to #3](./timeline.gif)
+
 | | rewindb | `cp dev.sqlite backup` | re-seed / migrate:fresh | DB branching (Dolt, Neon) |
 |---|---|---|---|---|
 | Per request, automatic | ✅ | ❌ manual | ❌ | ❌ per branch |
