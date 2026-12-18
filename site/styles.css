@@ -13,6 +13,7 @@
 .mast-in { display: flex; justify-content: space-between; align-items: center; min-height: var(--space-2xl); }
 .wordmark { color: var(--color-ink); font-weight: 500; font-size: var(--text-lg); text-decoration: none; }
 .wordmark:hover { color: var(--color-accent); }
+.mast-links { display: flex; gap: var(--space-lg); }
 .mast-link { color: var(--color-ink-2); font-size: var(--text-sm); text-decoration: none; }
 .mast-link:hover { color: var(--color-accent); }
 
@@ -35,6 +36,8 @@
 .cmd { display: flex; align-items: center; gap: var(--space-sm); width: fit-content; max-width: 100%; padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-lg); background: var(--color-paper-3); border: 1px solid var(--color-rule-2); border-radius: var(--radius-pill); }
 .cmd-text { font-family: var(--font-outlier); font-size: var(--text-lg); color: var(--color-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cmd-note { font-size: var(--text-sm); color: var(--color-muted); }
+.cmd-note a { color: var(--color-ink-2); }
+.cmd-note a:hover { color: var(--color-accent); }
 .run { margin: 0; display: grid; gap: var(--space-sm); min-width: 0; }
 .run-log { margin: 0; padding: var(--space-xl); background: var(--color-paper-3); border: 1px solid var(--color-rule); border-radius: var(--radius-card); font-family: var(--font-outlier); font-size: var(--text-md); line-height: 2; color: var(--color-ink-2); overflow-x: auto; }
 .run-log b { font-weight: 500; }
