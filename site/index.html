@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rewindb, Ctrl+Z for your dev database</title>
+<meta name="description" content="A local proxy that shows the SQLite rows each API request changed and rewinds your dev database to any request.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="mast">
+  <div class="container mast-in">
+    <a class="wordmark" href="#top" aria-label="rewindb, back to top">rewindb</a>
+    <a class="mast-link" href="#install">Try the demo</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>Ctrl+Z for your dev database</h1>
+        <p class="lead">See the rows every API request changed. Rewind to any of them.</p>
+        <div class="cmd" id="install">
+          <code class="cmd-text">npx rewindb --demo</code>
+          <button type="button" class="btn btn--primary" data-copy="npx rewindb --demo">Copy</button>
+        </div>
+      </div>
+      <figure class="run">
+        <pre class="run-log" aria-label="Terminal output of npx rewindb --demo"><code><span>09:42:27 #2   POST    /todos           201   15ms  <b class="ok">+1</b>  todos</span>
+<span>09:42:27 #3   PATCH   /todos/1         200    8ms  <b class="cool">~1</b>  todos</span>
+<span class="l-bad">09:42:28 #4   POST    /todos/cleanup   200   10ms  <b class="bad">−4</b>  todos</span>
+
+<span class="bad">✗ POST /todos/cleanup: meant to delete done todos… deleted all of them.</span>
+<span>09:42:29 #5   <span class="person">rewound to #3, 4 changes undone</span></span>
+<span class="ok">✓ GET /todos → all 4 todos are back, including the one added in #2.</span></code></pre>
+        <figcaption>The built-in demo, as it prints.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="showcase">
+    <div class="container">
+      <div class="head-split">
+        <h2>Every request, every row it touched</h2>
+        <p class="lead">Point requests at rewindb. It keeps each row’s old and new value.</p>
+      </div>
+      <figure class="shot shot--wide">
+        <div data-slot="timeline" data-kind="product" class="shot-frame">
+          <img src="images/cleanup-home-desktop.png" width="2880" height="1800" alt="The rewindb timeline. POST /todos/cleanup is selected and shows the four todo rows it deleted, each marked rewound.">
+        </div>
+        <figcaption>Request #4 deleted four rows. The timeline still has every one of them.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="states">
+    <div class="container">
+      <h2>The todos table, three moments</h2>
+      <div class="panels states-grid">
+        <div class="state">
+          <h3>After #3</h3>
+          <p class="state-sub">One todo marked done</p>
+          <table class="mini">
+            <thead><tr><th scope="col">id</th><th scope="col">title</th><th scope="col">done</th></tr></thead>
+            <tbody>
+              <tr><td class="m">1</td><td>Write the parser</td><td class="m">1</td></tr>
+              <tr><td class="m">2</td><td>Review PR #42</td><td class="m">0</td></tr>
+              <tr><td class="m">3</td><td>Ship v0.1</td><td class="m">0</td></tr>
+              <tr><td class="m">4</td><td>Record the demo GIF</td><td class="m">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="state state--bad">
+          <h3>After #4</h3>
+          <p class="state-sub">The cleanup ran without its WHERE</p>
+          <p class="reading m">0 rows</p>
+        </div>
+        <div class="state state--ok">
+          <h3>After the rewind</h3>
+          <p class="state-sub">Back to the moment after #3</p>
+          <table class="mini">
+            <thead><tr><th scope="col">id</th><th scope="col">title</th><th scope="col">done</th></tr></thead>
+            <tbody>
+              <tr><td class="m">1</td><td>Write the parser</td><td class="m">1</td></tr>
+              <tr><td class="m">2</td><td>Review PR #42</td><td class="m">0</td></tr>
+              <tr><td class="m">3</td><td>Ship v0.1</td><td class="m">0</td></tr>
+              <tr><td class="m">4</td><td>Record the demo GIF</td><td class="m">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="split" id="how">
+    <div class="container split-grid">
+      <div class="split-text">
+        <h2>Read the change, then run it again</h2>
+        <dl class="facts">
+          <div><dt>Rewind</dt><dd>Undoes every later change in one transaction, foreign keys checked.</dd></div>
+          <div><dt>Replay</dt><dd>Sends the same method, headers and body against the restored rows.</dd></div>
+          <div><dt>Background</dt><dd>Writes from jobs or a DB tool between requests get their own entry.</dd></div>
+        </dl>
+      </div>
+      <figure class="shot">
+        <div data-slot="diff" data-kind="product" class="shot-frame shot-frame--top">
+          <img src="images/patch-home-desktop.png" width="2880" height="1800" alt="PATCH /todos/1 selected in rewindb: the done column went from 0 to 1, with Rewind to here and Replay request buttons." loading="lazy">
+        </div>
+        <figcaption>An update shows only the columns that moved.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="where">
+    <div class="container">
+      <h2>It finds your SQLite file</h2>
+      <table class="paths">
+        <thead><tr><th scope="col">Framework</th><th scope="col">Where it looks</th><th scope="col">Run</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Laravel</th><td class="m">database/database.sqlite</td><td class="m">npx rewindb --to 8000</td></tr>
+          <tr><th scope="row">Rails 8</th><td class="m">storage/development.sqlite3</td><td class="m">npx rewindb --to 3000</td></tr>
+          <tr><th scope="row">Django</th><td class="m">db.sqlite3</td><td class="m">npx rewindb --to 8000</td></tr>
+          <tr><th scope="row">Prisma</th><td class="m">prisma/dev.db</td><td class="m">npx rewindb --to 3000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="limits" id="limits">
+    <div class="container limits-grid">
+      <h2>What it won’t do</h2>
+      <ul class="rows">
+        <li><h3>Touch production</h3><p>It adds triggers while it runs. Point it at a dev file only.</p></li>
+        <li><h3>Talk to Postgres</h3><p>SQLite only, for now.</p></li>
+        <li><h3>Run requests in parallel</h3><p>One at a time, so each change lands on the right request.</p></li>
+        <li><h3>Clear your app’s cache</h3><p>Rows come back. Whatever your app cached in memory does not.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="container close-grid">
+      <div class="close-text">
+        <h2>Break something on purpose</h2>
+        <p class="cmd-note">Node 22.13 or newer. Nothing else to install.</p>
+        <div class="cmd">
+          <code class="cmd-text">npx rewindb --demo</code>
+          <button type="button" class="btn btn--primary" data-copy="npx rewindb --demo">Copy</button>
+        </div>
+      </div>
+      <figure class="shot shot--phone">
+        <div data-slot="phone" data-kind="product" class="shot-frame">
+          <img src="images/cleanup-home-phone.png" width="780" height="1688" alt="The rewindb timeline on a narrow screen, listing requests with their row counts." loading="lazy">
+        </div>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p class="foot-mark">rewindb</p>
+    <nav class="foot-links" aria-label="Page sections">
+      <a href="#install">Install</a>
+      <a href="#how">How it works</a>
+      <a href="#limits">Limits</a>
+    </nav>
+    <p class="foot-legal">MIT licensed. Screens are the built-in demo, captured as is.</p>
+  </div>
+</footer>
+<script>
+document.querySelectorAll('[data-copy]').forEach((b) => {
+  b.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(b.dataset.copy);
+      b.textContent = 'Copied';
+      b.classList.add('is-success');
+    } catch {
+      b.textContent = 'Select it';
+      b.classList.add('is-error');
+    }
+    setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('is-success', 'is-error'); }, 1800);
+  });
+});
+</script>
+</body>
+</html>

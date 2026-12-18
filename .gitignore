@@ -1,0 +1,6 @@
+node_modules
+dist
+*.sqlite
+.hallmark/
+LAUNCH_GUIDE.md
+LAUNCH_POSTS.md
