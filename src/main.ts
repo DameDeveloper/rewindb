@@ -2,7 +2,7 @@ import { existsSync, mkdtempSync, openSync, readSync, closeSync, readdirSync, re
 import http from 'node:http';
 import net from 'node:net';
 import { tmpdir } from 'node:os';
-import { join, relative, resolve } from 'node:path';
+import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { parseArgs, styleText } from 'node:util';
 import { Store } from './store.js';
 import { Proxy, type Entry } from './proxy.js';
@@ -57,6 +57,12 @@ function isSqlite(file: string): boolean {
   } catch {
     return false;
   }
+}
+
+/** The path relative to cwd, or the absolute path when the file is outside it. */
+function shown(cwd: string, file: string): string {
+  const rel = relative(cwd, file);
+  return !rel || rel === '..' || rel.startsWith('..' + sep) || isAbsolute(rel) ? file : rel;
 }
 
 function findDb(cwd: string): string {
@@ -166,7 +172,7 @@ export async function main(argv: string[]): Promise<void> {
     const store = new Store(db);
     store.uninstall();
     store.close();
-    return out(`  ${c('green', '✓')} removed rewindb triggers and tables from ${relative(cwd, db) || db}`);
+    return out(`  ${c('green', '✓')} removed rewindb triggers and tables from ${shown(cwd, db)}`);
   }
   if (positionals.length) throw new CliError(`Unknown command "${positionals[0]}".`, ['Run  npx rewindb --help']);
 
@@ -190,7 +196,7 @@ export async function main(argv: string[]): Promise<void> {
   const store = new Store(db);
   store.install();
   let lastDown = 0;
-  const proxy = new Proxy(store, target, demo ? 'demo: todos.sqlite' : relative(cwd, db) || db, {
+  const proxy = new Proxy(store, target, demo ? 'demo: todos.sqlite' : shown(cwd, db), {
     entry: printEntry,
     rewound: (e, n) => out(`  ${c('dim', new Date(e.at).toLocaleTimeString('en-GB'))} ${c('dim', `#${String(e.seq).padEnd(3)}`)} ${c('cyan', `⏪ rewound to ${e.target ? '#' + e.target : 'start'} · ${n} change${n === 1 ? '' : 's'} undone`)}`),
     appDown: (t, err) => {
@@ -208,10 +214,10 @@ export async function main(argv: string[]): Promise<void> {
     try {
       store.uninstall();
       store.close();
-      out(`\n  ${c('green', '✓')} removed rewindb triggers from ${demo ? 'the demo database' : relative(cwd, db) || db}. Bye.`);
+      out(`\n  ${c('green', '✓')} removed rewindb triggers from ${demo ? 'the demo database' : shown(cwd, db)}. Bye.`);
     } catch (e) {
       out(c('red', `\n  ✗ couldn't remove triggers: ${(e as Error).message}`));
-      out(`    Run  npx rewindb clean --db ${relative(cwd, db) || db}`);
+      out(`    Run  npx rewindb clean --db ${shown(cwd, db)}`);
     }
     if (demo) { demo.close(); rmSync(demo.dir, { recursive: true, force: true }); }
     process.exit(0);
@@ -234,7 +240,7 @@ export async function main(argv: string[]): Promise<void> {
   out(`  ${c('dim', '➜')} App       ${c('cyan', `http://localhost:${bound}`)}  ${c('dim', `→ ${target.origin}`)}`);
   out(`  ${c('dim', '➜')} Timeline  ${c('cyan', `http://localhost:${bound}/__rewindb`)}`);
   const skipped = store.skipped.length ? c('yellow', `  (skipped: ${store.skipped.map(s => `${s.name} ${s.why}`).join(', ')})`) : '';
-  out(`  ${c('dim', '➜')} Database  ${demo ? 'demo todos.sqlite' : relative(cwd, db) || db} ${c('dim', `· tracking ${store.tracked.length} table${store.tracked.length === 1 ? '' : 's'}`)}${skipped}\n`);
+  out(`  ${c('dim', '➜')} Database  ${demo ? 'demo todos.sqlite' : shown(cwd, db)} ${c('dim', `· tracking ${store.tracked.length} table${store.tracked.length === 1 ? '' : 's'}`)}${skipped}\n`);
   if (!store.tracked.length) out(c('yellow', '  ! No tables yet. Run your migrations; rewindb picks new tables up on the next request.\n'));
   if (!demo && !(await reachable(target))) out(c('yellow', `  ! Nothing is listening on ${target.origin} yet. Start your app (or pass --to <port>).\n`));
 
