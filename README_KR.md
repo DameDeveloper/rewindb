@@ -6,6 +6,7 @@
 API 요청 하나하나가 SQLite의 어떤 행을 바꿨는지 보고, 원하는 요청 시점으로 클릭 한 번에 되감습니다.
 
 [![npm](https://img.shields.io/npm/v/rewindb?color=7cc4ff)](https://www.npmjs.com/package/rewindb)
+[![CI](https://github.com/DameDeveloper/rewindb/actions/workflows/ci.yml/badge.svg)](https://github.com/DameDeveloper/rewindb/actions/workflows/ci.yml)
 [![node](https://img.shields.io/badge/node-%E2%89%A522.13-4ade80)](https://nodejs.org)
 [![deps](https://img.shields.io/badge/dependencies-0-4ade80)](./package.json)
 [![license](https://img.shields.io/badge/license-MIT-facc15)](./LICENSE)
