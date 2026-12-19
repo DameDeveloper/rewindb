@@ -54,7 +54,7 @@ npx rewindb --db ./prisma/dev.db --to 3000
 Then send your requests to **`http://localhost:4000`** instead of your app's port, and open **`http://localhost:4000/__rewindb`**.
 
 ```
-  ⏪ rewindb 0.1.0
+  ⏪ rewindb 0.1.1
 
   ➜ App       http://localhost:4000  → http://127.0.0.1:8000
   ➜ Timeline  http://localhost:4000/__rewindb
