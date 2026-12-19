@@ -1,6 +1,6 @@
 {
   "name": "rewindb",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Ctrl+Z for your dev database. See what every API request changed in SQLite, and rewind to any request with one click.",
   "type": "module",
   "bin": {
@@ -15,7 +15,8 @@
   },
   "scripts": {
     "build": "tsc",
-    "test": "tsc && node --test"
+    "test": "tsc && node --test",
+    "prepublishOnly": "npm test"
   },
   "keywords": [
     "sqlite",

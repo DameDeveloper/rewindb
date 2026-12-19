@@ -54,7 +54,7 @@ npx rewindb --db ./prisma/dev.db --to 3000
 이제 앱 포트 대신 **`http://localhost:4000`** 으로 요청을 보내고, **`http://localhost:4000/__rewindb`** 를 열어 타임라인을 봅니다.
 
 ```
-  ⏪ rewindb 0.1.1
+  ⏪ rewindb 0.1.2
 
   ➜ App       http://localhost:4000  → http://127.0.0.1:8000
   ➜ Timeline  http://localhost:4000/__rewindb
